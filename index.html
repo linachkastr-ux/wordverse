@@ -249,10 +249,7 @@ border:2px solid #a48ab5}
 .map-wrap{background:#18182a;
 border:2px solid #5b557a;
 padding:8px}
-.worldmap{display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:3px;
-touch-action:manipulation}
+.worldmap{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.15/1;min-height:290px;touch-action:manipulation;background:linear-gradient(145deg,#46536d,#68728a 52%,#38465e)}
 .zone{min-height:55px;
 display:grid;
 place-items:center;
@@ -649,13 +646,9 @@ radial-gradient(ellipse at 76% 34%,#9a9c7a 0 13%,transparent 13.5%),
 radial-gradient(ellipse at 80% 79%,#8d9c76 0 12%,transparent 12.5%),
 linear-gradient(145deg,#443e67,#6e5878 42%,#353b62);
 box-shadow:inset 0 0 0 5px rgba(32,22,34,.5),0 10px 28px #160c16aa}
-.worldmap:before{content:"";position:absolute;inset:5% 7%;z-index:-1;background:
-radial-gradient(ellipse at 20% 65%,#8e9b73 0 15%,#596b5a 16%,transparent 17%),
-radial-gradient(ellipse at 50% 47%,#a2a27b 0 23%,#66785d 24%,transparent 25%),
-radial-gradient(ellipse at 78% 34%,#9e9d7c 0 14%,#596b5a 15%,transparent 16%),
-radial-gradient(ellipse at 75% 78%,#a6a17b 0 11%,#5f735e 12%,transparent 13%)}
-.worldmap:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.34;pointer-events:none;background-image:radial-gradient(#ffe6b4 1px,transparent 1.5px);background-size:27px 25px}
-.map-paths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
+.worldmap:before{content:none!important}
+.worldmap:after{content:"";position:absolute;inset:0;z-index:0;opacity:.34;pointer-events:none;background-image:radial-gradient(#ffe6b4 1px,transparent 1.5px);background-size:27px 25px}
+.map-paths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:1;z-index:1}
 .map-paths path{fill:none;stroke:#e6c18c;stroke-width:1.5;stroke-dasharray:2 2;stroke-linecap:round}
 .zone{position:absolute;transform:translate(-50%,-50%);width:clamp(74px,18%,128px);min-height:49px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px solid #f0c4a0;border-radius:9px;background:linear-gradient(180deg,#49334d,#2a2238);box-shadow:3px 4px 0 #211729;color:#fff4e8;font-size:19px;z-index:2;transition:transform .15s,filter .15s}
 .zone:active{transform:translate(-50%,-50%) scale(.94)}
@@ -720,6 +713,11 @@ radial-gradient(ellipse at 75% 78%,#a6a17b 0 11%,#5f735e 12%,transparent 13%)}
 .worldmap .zone{z-index:2}.worldmap .player-pin{z-index:5}
 #partylist{display:grid;gap:10px}#partylist .companion{display:flex;visibility:visible;opacity:1;min-height:100px;align-items:center;flex-wrap:wrap}#activecompanion{min-height:100px}#partylist .sprite,#activecompanion .sprite{width:76px;height:76px;flex:0 0 76px;image-rendering:pixelated}
 .iceberg-card{margin-top:12px;padding:15px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#243b4d,#182733);color:#f4e8e2}.iceberg-card h3{font:700 22px Georgia,serif;color:#f0c6c1;margin:8px 0}.iceberg-card details{padding:10px 2px;border-top:1px solid #ffffff24}.iceberg-card summary{cursor:pointer;color:#f1c8b7;font-weight:700;font-size:12px}.iceberg-card details p{font-size:12px;line-height:1.6}.iceberg-visual{position:relative;overflow:hidden;min-height:210px;padding:10px 8px;background:linear-gradient(#78929b 0 30%,#29495b 30% 100%);border-radius:10px;text-align:center}.iceberg-water{position:absolute;top:30%;left:0;right:0;border-top:2px dashed #d2e3dd}.iceberg-peak{position:relative;width:42%;margin:0 auto 6px;padding:25px 3px 8px;background:#d9e3dc;color:#283b48;clip-path:polygon(50% 0,100% 100%,0 100%);font-size:9px;font-weight:800}.iceberg-layer{position:relative;width:60%;margin:4px auto;padding:7px 3px;background:#426879;color:#edf0e9;clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);font-size:9px;font-weight:700}.iceberg-layer.l3{width:72%;background:#34576b}.iceberg-layer.l4{width:84%;background:#294b60}.iceberg-layer.l5{width:96%;background:#203d52}.iceberg-next{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:10px;color:var(--pink)}
+
+/* final functional fixes */
+.worldmap{display:block!important;position:relative!important;isolation:isolate!important;overflow:hidden!important;aspect-ratio:1.15/1!important;min-height:290px!important;background:linear-gradient(145deg,#46536d,#68728a 52%,#38465e)!important}
+.worldmap:before{content:none!important;display:none!important}.worldmap:after{z-index:0!important}.map-paths{z-index:1!important;opacity:1!important}.map-paths .land{fill:#899977!important;stroke:#e5c29a!important;stroke-width:1.5!important}.map-paths .land2{fill:#8c9b7a!important;stroke:#e5c29a!important;stroke-width:1.1!important}.map-paths .ridge{fill:none!important;stroke:#c5b18a!important;stroke-width:1.2!important}.map-paths .river{fill:none!important;stroke:#9bcbd0!important;stroke-width:2.8!important}.map-paths .road{fill:none!important;stroke:#f3d4a3!important;stroke-width:1.9!important;stroke-dasharray:1.5 2!important}.worldmap .zone{z-index:2!important}.worldmap .player-pin{z-index:5!important}
+.iceberg-controls{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:12px 0}.iceberg-controls .btn{font-size:10px;padding:10px 8px;min-width:0}.iceberg-card{min-height:340px}
 </style>
 </head>
 <body>
@@ -855,16 +853,7 @@ radial-gradient(ellipse at 75% 78%,#a6a17b 0 11%,#5f735e 12%,transparent 13%)}
 </div>
 <div class="section-head"><h2>WORD ICEBERGS</h2><span class="tag">GO DEEPER</span></div>
 <p class="muted">Explore one word layer by layer: meaning, synonyms, opposites, collocations and hidden nuances.</p>
-<div class="iceberg-card">
- <div class="iceberg-visual"><div class="iceberg-water"></div><div class="iceberg-peak">01 · SURFACE</div><div class="iceberg-layer l2">02 · SYNONYMS</div><div class="iceberg-layer l3">03 · OPPOSITES</div><div class="iceberg-layer l4">04 · COLLOCATIONS</div><div class="iceberg-layer l5">05 · DEEP OCEAN</div></div>
- <h3>OVERWHELMED</h3><p class="muted">подавленный, перегруженный, ошеломлённый</p>
- <details open><summary>01 · Surface meaning</summary><p><b>overwhelmed</b> /ˌəʊvəˈwelmd/ — когда задач, эмоций или впечатлений становится слишком много.</p><p><i>I feel overwhelmed by all these deadlines.</i> — Меня подавляет количество дедлайнов.</p></details>
- <details><summary>02 · Synonyms & shades</summary><p><b>overloaded</b> — перегруженный задачами; <b>swamped</b> — заваленный делами; <b>overcome</b> — охваченный сильным чувством; <b>stunned</b> — ошеломлённый неожиданностью.</p></details>
- <details><summary>03 · Opposites</summary><p><b>composed</b> — собранный; <b>in control</b> — контролирующий ситуацию; <b>unfazed</b> — невозмутимый; <b>at ease</b> — спокойный и непринуждённый.</p></details>
- <details><summary>04 · Collocations</summary><p><b>feel overwhelmed by</b> something · <b>be overwhelmed with</b> work · <b>an overwhelming majority</b> — подавляющее большинство · <b>overwhelming evidence</b> — неопровержимые доказательства.</p></details>
- <details><summary>05 · Deep ocean</summary><p><b>Overwhelming</b> бывает и положительным: <i>an overwhelming sense of joy</i> — всепоглощающее чувство радости.</p><p><b>Overwhelmed</b> describes the person’s state; <b>overwhelming</b> describes what causes it.</p></details>
-</div>
-<div class="iceberg-next"><b>COMING NEXT</b><span>LONGING · AWKWARD · RESILIENT · BITTERSWEET</span></div>
+<div class="iceberg-controls"><button class="btn" onclick="nextIceberg(-1)">← PREVIOUS</button><span id="icebergCount" class="tag">01 / 04</span><button class="btn primary" onclick="nextIceberg(1)">NEXT ICEBERG →</button></div><div id="icebergContent" class="iceberg-card"></div>
 
 </section>
 <section id="quests" class="screen">
@@ -2439,13 +2428,13 @@ const egeTasks=[['The discovery was a major ______ for the research team. (ACHIE
 ['It is ______ to finish everything today. (POSSIBLE)','impossible']];
 
 let S=load();
-function load(){try{const old=JSON.parse(localStorage.getItem('wordverse-rpg-save'))||{};const base=fresh();const merged={...base,...old};merged.tile={...base.tile,...(old.tile||{})};merged.friend={...base.friend,...(old.friend||{})};for(const k of ['words','items','done','skills','drafts'])if(!Array.isArray(merged[k]))merged[k]=[];if(!regions.some(x=>x.id===merged.region))merged.region='harbor';if(!companions.some(x=>x.name===merged.companion))merged.companion='Will';return merged}catch(e){return fresh()}}function fresh(){return{xp:0,words:[],items:[],done:[],region:'harbor',tile:{x:3,y:3},companion:'Will',friend:{},skill:0,skills:[],drafts:[],daily:today,grammarIndex:0,egeIndex:0,examCorrect:0,examTotal:0,story:0}}function save(){localStorage.setItem('wordverse-rpg-save',JSON.stringify(S));
+function load(){try{const old=JSON.parse(localStorage.getItem('wordverse-rpg-save'))||{};const base=fresh();const merged={...base,...old};merged.tile={...base.tile,...(old.tile||{})};merged.friend={...base.friend,...(old.friend||{})};for(const k of ['words','items','done','skills','drafts'])if(!Array.isArray(merged[k]))merged[k]=[];if(!['harbor','forest','arcade','library','cave','castle'].includes(merged.region))merged.region='harbor';if(!['Will','Sakusa','Atsumu','Shoto','Megumi'].includes(merged.companion))merged.companion='Will';return merged}catch(e){return fresh()}}function fresh(){return{xp:0,words:[],items:[],done:[],region:'harbor',tile:{x:3,y:3},companion:'Will',friend:{},skill:0,skills:[],drafts:[],daily:today,grammarIndex:0,egeIndex:0,examCorrect:0,examTotal:0,story:0}}function save(){localStorage.setItem('wordverse-rpg-save',JSON.stringify(S));
 renderStats()}function toast(t){$('toast').textContent=t;
 $('toast').style.display='block';
 setTimeout(()=>$('toast').style.display='none',1900)}function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));
 document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));
 if(id==='world')renderWorld();
-if(id==='vocab')renderWord();
+if(id==='vocab'){renderWord();renderIceberg();}
 if(id==='party')renderParty();
 if(id==='inventory')renderInventory();
 if(id==='quests')renderQuests();
@@ -2536,6 +2525,15 @@ function renderQuests(){
  $('dailyquests').innerHTML=questRows().join('');
  renderSideQuests();
 }
+let icebergIndex=0;
+const icebergEntries=[
+{word:'OVERWHELMED',translation:'подавленный, перегруженный, ошеломлённый',surface:'Когда задач, эмоций или впечатлений становится слишком много.',example:'I feel overwhelmed by all these deadlines.',syn:'overloaded — перегруженный задачами; swamped — заваленный делами; overcome — охваченный сильным чувством; stunned — ошеломлённый.',opp:'composed — собранный; in control — контролирующий ситуацию; unfazed — невозмутимый; at ease — спокойный.',coll:'feel overwhelmed by something · be overwhelmed with work · an overwhelming majority · overwhelming evidence',deep:'Overwhelming бывает и положительным: an overwhelming sense of joy — всепоглощающее чувство радости. Overwhelmed describes a person’s state; overwhelming describes what causes it.'},
+{word:'LONGING',translation:'тоска, сильное желание чего-то недостающего',surface:'Глубокое, часто эмоциональное желание увидеть человека, вернуться в место или пережить что-то снова.',example:'She felt a longing for the sea.',syn:'yearning — сильная тоска по чему-то; desire — желание; craving — острое стремление; wistfulness — светлая грусть.',opp:'contentment — удовлетворённость; indifference — безразличие; fulfilment — чувство осуществлённости.',coll:'a longing for home · a deep longing · feel a sense of longing · long to see someone',deep:'Longing часто звучит более эмоционально и поэтично, чем want. Глагол long for означает «очень хотеть, тосковать по». '},
+{word:'AWKWARD',translation:'неловкий, неудобный, нескладный',surface:'О ситуации, в которой трудно понять, что сказать или сделать; также о неудобном движении или предмете.',example:'There was an awkward silence after his question.',syn:'embarrassing — вызывающий смущение; clumsy — неуклюжий; uncomfortable — некомфортный; uneasy — испытывающий неловкость.',opp:'natural — естественный; comfortable — непринуждённый; graceful — грациозный; smooth — проходящий гладко.',coll:'an awkward silence · feel awkward · an awkward question · awkward situation',deep:'Awkward может описывать не только эмоции: an awkward shape — неудобная форма; an awkward movement — неловкое движение.'},
+{word:'RESILIENT',translation:'стойкий, способный восстанавливаться',surface:'О человеке или системе, которые способны выдерживать трудности и постепенно восстанавливаться.',example:'Children can be remarkably resilient.',syn:'tough — стойкий; adaptable — гибкий; hardy — выносливый; resourceful — находчивый.',opp:'fragile — хрупкий; vulnerable — уязвимый; fragile-minded — психологически неустойчивый (нечасто).',coll:'resilient community · highly resilient · emotional resilience · bounce back from setbacks',deep:'Resilience — существительное «устойчивость, способность восстанавливаться». Bounce back — разговорное выражение с близким смыслом.'}
+];
+function renderIceberg(){const e=icebergEntries[icebergIndex];$('icebergCount').textContent=String(icebergIndex+1).padStart(2,'0')+' / '+String(icebergEntries.length).padStart(2,'0');$('icebergContent').innerHTML='<div class="iceberg-visual"><div class="iceberg-water"></div><div class="iceberg-peak">01 · SURFACE</div><div class="iceberg-layer l2">02 · SYNONYMS</div><div class="iceberg-layer l3">03 · OPPOSITES</div><div class="iceberg-layer l4">04 · COLLOCATIONS</div><div class="iceberg-layer l5">05 · DEEP OCEAN</div></div><h3>'+e.word+'</h3><p class="muted">'+e.translation+'</p><details open><summary>01 · Surface meaning</summary><p>'+e.surface+'</p><p><i>'+e.example+'</i></p></details><details><summary>02 · Synonyms & shades</summary><p>'+e.syn+'</p></details><details><summary>03 · Opposites</summary><p>'+e.opp+'</p></details><details><summary>04 · Collocations</summary><p>'+e.coll+'</p></details><details><summary>05 · Deep ocean</summary><p>'+e.deep+'</p></details>';}
+function nextIceberg(step){icebergIndex=(icebergIndex+step+icebergEntries.length)%icebergEntries.length;renderIceberg();}
 let wi=0;
 function renderWord(){let w=words[wi];
 $('word').textContent=w[0];
@@ -2723,7 +2721,7 @@ const topics=['Describe a place where you feel completely relaxed.','Talk about 
 let ti=0;
 function newSpeaking(){ti=(ti+1)%topics.length;
 $('speakingprompt').textContent=topics[ti]}
-function renderQuestsOnStart(){renderQuests()}function renderAll(){const jobs=[renderStats,renderHome,renderWorld,renderWord,renderParty,renderInventory,renderQuests,renderSkills,renderGrammar,renderEge,renderDrafts];jobs.forEach(fn=>{try{fn()}catch(err){console.error('WORDVERSE panel failed:',fn.name,err)}})}
+function renderQuestsOnStart(){renderQuests()}function renderAll(){const jobs=[renderStats,renderHome,renderWorld,renderWord,renderParty,renderIceberg,renderInventory,renderQuests,renderSkills,renderGrammar,renderEge,renderDrafts];jobs.forEach(fn=>{try{fn()}catch(err){console.error('WORDVERSE panel failed:',fn.name,err)}})}
 renderAll();
 
 </script>
