@@ -701,6 +701,20 @@ border-color:#9a7474}
 .home-stats b{display:block;color:#ffe0c9;font-size:17px}.home-stats small{font-size:8px;color:#d9b8b2}
 @media(max-width:600px){.start-scene{min-height:410px;padding:18px 12px 12px}.scene-castle{right:18%;font-size:90px;bottom:132px}.home-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.home-lower{grid-template-columns:1fr}.start-party .home-sprite{width:38px;height:38px}.start-party .list-item .small{font-size:7px}}
 
+
+/* WORDVERSE repair pack */
+.worldmap{display:block!important;position:relative!important;isolation:isolate;overflow:hidden;min-height:320px;aspect-ratio:1.15/1;background:linear-gradient(145deg,#46536d,#68728a 52%,#38465e)!important;border:3px solid #d5a5a0;border-radius:13px}
+.worldmap:before{content:none!important}
+.worldmap:after{z-index:0!important;background-image:radial-gradient(rgba(255,230,180,.32) 1px,transparent 1.5px)!important;background-size:27px 25px!important}
+.map-paths{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:1}
+.map-paths .land{fill:#899977;stroke:#e5c29a;stroke-width:1.5}.map-paths .land2{fill:#8c9b7a;stroke:#e5c29a;stroke-width:1.1}.map-paths .road{stroke:#f3d4a3;stroke-width:1.9;stroke-dasharray:1.5 2}.map-paths .river{stroke:#9bcbd0;stroke-width:2.8}
+.worldmap .zone{position:absolute!important;z-index:2;transform:translate(-50%,-50%);width:clamp(74px,18%,128px);min-height:48px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px solid #f0c4a0;border-radius:9px;background:linear-gradient(180deg,#49334d,#2a2238);box-shadow:3px 4px 0 #211729;color:#fff4e8;font-size:18px}
+.worldmap .zone small{font-size:8px;line-height:1.1;color:#ffe1ca}.worldmap .zone.current{outline:3px solid #ffe3a3;z-index:4}.worldmap .player-pin{position:absolute;z-index:5;transform:translate(-50%,-120%);font-size:18px;pointer-events:none}
+#partylist{display:grid;gap:10px;margin-top:14px}#partylist .companion{display:flex!important;visibility:visible!important;opacity:1!important;min-height:108px;align-items:center;flex-wrap:wrap}#partylist .sprite,#activecompanion .sprite{width:76px;height:76px;flex:0 0 76px;image-rendering:pixelated}#activecompanion{min-height:100px}
+#wordanswers{display:grid;gap:8px;margin-top:12px}#wordanswers .option{display:block!important;width:100%;min-height:44px;text-align:left;background:rgba(48,34,37,.9);border:1px solid #806267;color:#f7eee9;padding:12px;border-radius:9px;font-size:14px}
+.iceberg-heading{margin-top:24px}.iceberg-intro{margin:0 2px 12px}.iceberg-card{padding:16px;border:1px solid rgba(235,195,181,.3);border-radius:16px;background:rgba(35,25,28,.84);backdrop-filter:blur(12px)}.iceberg-top{display:flex;justify-content:space-between;align-items:center}.iceberg-number,.iceberg-mini>span:first-child{font-size:10px;letter-spacing:1.5px;color:#e5b7ad}.iceberg-card h3{font:700 26px Georgia,serif;color:#f0c6c1;margin:10px 0 4px}.iceberg-visual{position:relative;overflow:hidden;margin:16px 0 12px;padding:10px 8px 8px;min-height:225px;background:linear-gradient(180deg,#6e8793 0 28%,#29495b 28% 100%);border-radius:12px;text-align:center}.iceberg-water{position:absolute;top:28%;left:0;right:0;border-top:2px dashed #c3d9d4}.iceberg-peak{position:relative;margin:0 auto 7px;width:42%;padding:12px 4px;background:#d9e3dc;color:#283b48;clip-path:polygon(50% 0,100% 100%,0 100%);font-size:9px;font-weight:800;padding-top:22px}.iceberg-layer{position:relative;margin:4px auto;padding:7px 4px;width:62%;font-size:9px;font-weight:700;color:#edf0e9;background:#426879;clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}.iceberg-layer.l3{width:72%;background:#34576b}.iceberg-layer.l4{width:84%;background:#294b60}.iceberg-layer.l5{width:96%;background:#203d52}.iceberg-card details{border-top:1px solid rgba(235,195,181,.18);padding:11px 2px}.iceberg-card summary{cursor:pointer;color:#f0c6c1;font-size:13px;font-weight:700}.iceberg-card details p{font-size:12px;line-height:1.6;color:#e3d1ca;margin:9px 0 2px}.iceberg-grid{display:grid;gap:9px;margin-top:10px}.iceberg-mini{display:grid;grid-template-columns:1fr auto;gap:5px 10px;padding:13px;border:1px solid rgba(235,195,181,.22);border-radius:12px;background:rgba(35,25,28,.78)}.iceberg-mini b{font:700 18px Georgia,serif;color:#f0c6c1}.iceberg-mini small{grid-column:1/-1;color:#e0cbc5}.iceberg-mini .tag{grid-column:2;grid-row:1/3;align-self:center}
+@media(max-width:520px){.worldmap{min-height:290px!important}.worldmap .zone{width:27%;min-height:45px;font-size:15px}.worldmap .zone small{font-size:7px}.iceberg-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -827,6 +841,25 @@ border-color:#9a7474}
 </select>
 </div>
 <div class="small muted" id="dictcount">
+</div>
+<div class="section-head iceberg-heading">
+<h2>WORD ICEBERGS</h2><small class="muted">from the surface to the deep ocean · B1–C1</small>
+</div>
+<p class="muted iceberg-intro">One word, five layers: meaning, synonyms, opposites, natural combinations and the hidden nuances you rarely learn from a textbook.</p>
+<div class="iceberg-card">
+ <div class="iceberg-top"><span class="iceberg-number">01 · ICEBERG</span><span class="tag">OPEN</span></div>
+ <h3>OVERWHELMED</h3><p class="muted">Когда всего слишком много — дел, эмоций, впечатлений или ответственности.</p>
+ <div class="iceberg-visual" aria-label="Five layers of an iceberg"><div class="iceberg-water"></div><div class="iceberg-peak">01 · SURFACE</div><div class="iceberg-layer l2">02 · SYNONYMS</div><div class="iceberg-layer l3">03 · OPPOSITES</div><div class="iceberg-layer l4">04 · COLLOCATIONS</div><div class="iceberg-layer l5">05 · DEEP OCEAN</div></div>
+ <details open><summary>01 · Surface meaning</summary><p><b>overwhelmed</b> /ˌəʊvəˈwelmd/ — подавленный, перегруженный, ошеломлённый.</p><p><i>I feel overwhelmed by all these deadlines.</i> — Меня подавляет количество дедлайнов.</p></details>
+ <details><summary>02 · Synonyms & shades</summary><p><b>overloaded</b> — перегруженный задачами; <b>swamped</b> — заваленный делами; <b>overcome</b> — охваченный сильным чувством; <b>stunned</b> — ошеломлённый неожиданностью.</p></details>
+ <details><summary>03 · Opposites</summary><p><b>composed</b> — собранный и спокойный; <b>in control</b> — контролирующий ситуацию; <b>unfazed</b> — невозмутимый; <b>at ease</b> — чувствующий себя свободно.</p></details>
+ <details><summary>04 · Collocations & patterns</summary><p><b>feel overwhelmed by</b> something · <b>be overwhelmed with</b> work/emotion · <b>an overwhelming majority</b> — подавляющее большинство · <b>overwhelming evidence</b> — неопровержимые доказательства.</p></details>
+ <details><summary>05 · Deep ocean: hidden nuance</summary><p><b>Overwhelming</b> не всегда отрицательное: <i>an overwhelming sense of joy</i> — всепоглощающее чувство радости. А <i>to overwhelm someone with kindness</i> — буквально «ошеломить кого-то добротой».</p><p><b>Remember:</b> overwhelmed describes the person’s state; overwhelming describes the thing causing that state.</p></details>
+</div>
+<div class="iceberg-grid">
+ <div class="iceberg-mini"><span>02 · EMOTIONS</span><b>LONGING</b><small>тоска, сильное желание чего-то недостающего</small><span class="tag">NEXT</span></div>
+ <div class="iceberg-mini"><span>03 · SOCIAL LIFE</span><b>AWKWARD</b><small>неловкий — и о ситуации, и о человеке</small><span class="tag">NEXT</span></div>
+ <div class="iceberg-mini"><span>04 · CHARACTER</span><b>RESILIENT</b><small>стойкий, умеющий восстанавливаться после трудностей</small><span class="tag">NEXT</span></div>
 </div>
 <div class="section-head">
 <h2>MY COLLECTION</h2>
@@ -2407,7 +2440,17 @@ const egeTasks=[['The discovery was a major ______ for the research team. (ACHIE
 ['It is ______ to finish everything today. (POSSIBLE)','impossible']];
 
 let S=load();
-function load(){try{return JSON.parse(localStorage.getItem('wordverse-rpg-save'))||fresh()}catch(e){return fresh()}}function fresh(){return{xp:0,words:[],items:[],done:[],region:'harbor',tile:{x:3,y:3},companion:'Will',friend:{},skill:0,skills:[],drafts:[],daily:today,grammarIndex:0,egeIndex:0,examCorrect:0,examTotal:0,story:0}}function save(){localStorage.setItem('wordverse-rpg-save',JSON.stringify(S));
+function load(){
+ let saved={};try{saved=JSON.parse(localStorage.getItem('wordverse-rpg-save'))||{}}catch(e){}
+ const base=fresh();
+ const merged={...base,...saved};
+ merged.tile={...base.tile,...(saved.tile||{})};
+ merged.friend={...base.friend,...(saved.friend||{})};
+ for(const key of ['words','items','done','skills','drafts']) if(!Array.isArray(merged[key])) merged[key]=[];
+ if(!regions.some(r=>r.id===merged.region)) merged.region='harbor';
+ if(!companions.some(c=>c.name===merged.companion)) merged.companion='Will';
+ return merged;
+}function fresh(){return{xp:0,words:[],items:[],done:[],region:'harbor',tile:{x:3,y:3},companion:'Will',friend:{},skill:0,skills:[],drafts:[],daily:today,grammarIndex:0,egeIndex:0,examCorrect:0,examTotal:0,story:0}}function save(){localStorage.setItem('wordverse-rpg-save',JSON.stringify(S));
 renderStats()}function toast(t){$('toast').textContent=t;
 $('toast').style.display='block';
 setTimeout(()=>$('toast').style.display='none',1900)}function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));
