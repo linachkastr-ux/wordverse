@@ -2637,7 +2637,7 @@ function drawSprite(canvas,i){
  if(i===3){px(22,16,3,2,'#d46e78');}if(i===2){px(7,17,3,2,'#f1d18d');}
  px(4,29,24,1,'#d4a2a0');
 }
-function choose(n)function choose(n){S.companion=n;
+function choose(n){S.companion=n;
 save();
 renderParty();
 toast(n+' joined your party')}function talk(n){let c=companions.find(x=>x.name===n);S.friend[n]=(S.friend[n]||0)+1;
