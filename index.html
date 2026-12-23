@@ -639,6 +639,53 @@ border-color:#9a7474}
 }
 
 
+
+/* WORLDVERSE 2000s RPG rebuild */
+.worldmap{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.55/1;min-height:290px;border:3px solid #d5a5a0;border-radius:12px;background:
+radial-gradient(ellipse at 18% 82%,#f3bd9a 0 7%,transparent 7.5%),
+radial-gradient(ellipse at 28% 28%,#7c916f 0 11%,transparent 11.5%),
+radial-gradient(ellipse at 52% 54%,#8c9b71 0 19%,transparent 19.5%),
+radial-gradient(ellipse at 76% 34%,#9a9c7a 0 13%,transparent 13.5%),
+radial-gradient(ellipse at 80% 79%,#8d9c76 0 12%,transparent 12.5%),
+linear-gradient(145deg,#443e67,#6e5878 42%,#353b62);
+box-shadow:inset 0 0 0 5px rgba(32,22,34,.5),0 10px 28px #160c16aa}
+.worldmap:before{content:"";position:absolute;inset:5% 7%;z-index:-1;background:
+radial-gradient(ellipse at 20% 65%,#8e9b73 0 15%,#596b5a 16%,transparent 17%),
+radial-gradient(ellipse at 50% 47%,#a2a27b 0 23%,#66785d 24%,transparent 25%),
+radial-gradient(ellipse at 78% 34%,#9e9d7c 0 14%,#596b5a 15%,transparent 16%),
+radial-gradient(ellipse at 75% 78%,#a6a17b 0 11%,#5f735e 12%,transparent 13%)}
+.worldmap:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.34;pointer-events:none;background-image:radial-gradient(#ffe6b4 1px,transparent 1.5px);background-size:27px 25px}
+.map-paths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
+.map-paths path{fill:none;stroke:#e6c18c;stroke-width:1.5;stroke-dasharray:2 2;stroke-linecap:round}
+.zone{position:absolute;transform:translate(-50%,-50%);width:clamp(74px,18%,128px);min-height:49px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px solid #f0c4a0;border-radius:9px;background:linear-gradient(180deg,#49334d,#2a2238);box-shadow:3px 4px 0 #211729;color:#fff4e8;font-size:19px;z-index:2;transition:transform .15s,filter .15s}
+.zone:active{transform:translate(-50%,-50%) scale(.94)}
+.zone small{font-size:8px;line-height:1.1;color:#ffe1ca;text-shadow:1px 1px #352238}
+.zone.current{outline:3px solid #ffe3a3;box-shadow:0 0 0 5px #f4c18b55,3px 4px 0 #211729;z-index:4}
+.zone.done{border-color:#b9d1a2}
+.zone.locked{filter:grayscale(.85);opacity:.7;background:linear-gradient(#383344,#252433)}
+.player-pin{position:absolute;z-index:5;transform:translate(-50%,-120%);font-size:18px;filter:drop-shadow(0 2px 2px #1a101a);pointer-events:none;animation:pinbob 1.2s ease-in-out infinite}
+@keyframes pinbob{50%{transform:translate(-50%,-145%)}}
+.map-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:9px;color:#f4d8c8;padding:8px 2px}
+.map-help{font-size:11px;color:#f1d8ce;line-height:1.55;margin:7px 2px 12px}
+.map-controls{grid-template-columns:repeat(3,48px)}
+.map-controls button{border-radius:8px;font-size:18px;min-height:42px}
+.companion{padding:12px;gap:13px;border-radius:13px;align-items:center}
+.sprite{width:76px;height:76px;image-rendering:pixelated;image-rendering:crisp-edges;flex:0 0 76px;border-radius:8px;box-shadow:3px 3px 0 #201521}
+.party-info{min-width:0;flex:1}
+.party-info b{font-size:14px;color:#ffe2d7}
+.party-info .small{margin-top:4px}
+.party-actions{display:flex;gap:6px;flex-wrap:wrap}
+.party-actions .btn{font-size:9px;padding:8px}
+.home-sprite{width:38px;height:38px;image-rendering:pixelated;border:1px solid #b98f91;border-radius:6px;background:#574047}
+.quest-card{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid #75585b}
+.quest-card:last-child{border-bottom:0}
+.quest-mark{font-size:22px;text-align:center}
+.quest-progress{height:5px;background:#49373d;border-radius:8px;overflow:hidden;margin-top:7px}
+.quest-progress span{display:block;height:100%;background:linear-gradient(90deg,#d99a9b,#f0c99d)}
+.quest-card .btn{white-space:nowrap}
+.map-wrap{padding:10px}
+@media(max-width:520px){.worldmap{min-height:270px;aspect-ratio:1.08/1}.zone{width:26%;min-height:46px;font-size:16px}.zone small{font-size:7px}.party-actions{width:100%}.companion{flex-wrap:wrap}.party-info{flex:1 1 calc(100% - 100px)}}
+
 </style>
 </head>
 <body>
@@ -750,11 +797,11 @@ border-color:#9a7474}
 <h2>WORLD MAP</h2>
 <span class="tag" id="maploc">Sakura Harbor</span>
 </div>
-<p class="muted">Tap an unlocked region to travel. Use the directional pad to explore its nearby tiles. Some places unlock only after story quests.</p>
+<p class="map-help">Choose a glowing location to travel there. Gold outline = your current region. Locked places open as you gain XP. Move around with the arrows, then press SEARCH to discover items and hidden events.</p>
 <div class="map-wrap">
 <div class="worldmap" id="worldmap">
 </div>
-<div class="small" style="margin-top:8px">✦ GOLD OUTLINE = YOU ARE HERE · 🔒 = LOCKED · ✓ = CLEARED</div>
+<div class="map-legend"><span>✦ YOU ARE HERE</span><span>🔒 LOCKED</span><span>✓ CLEARED</span><span>🧭 SEARCH SPOTS</span></div>
 </div>
 <div class="panel" style="margin-top:10px">
 <div class="row between">
@@ -763,8 +810,8 @@ border-color:#9a7474}
 </div>
 <p class="muted" id="regiondesc">A quiet seaside town where the first missing words were found.</p>
 <div class="row">
-<button class="btn cyan" onclick="interact()">INTERACT / SEARCH</button>
-<button class="btn" onclick="openLocalQuest()">LOCAL QUEST</button>
+<button class="btn cyan" onclick="interact()">🔎 SEARCH THIS SPOT</button>
+<button class="btn" onclick="openLocalQuest()">📜 LOCAL STORY</button>
 </div>
 <div id="worldevent" class="dialogue">
 <b>WILL</b>
@@ -2437,37 +2484,35 @@ $('xpbar').style.width=progress+'%';
 $('hearts').textContent=5;
 }
 function renderHome(){renderStats();
-$('where').textContent='📍 '+region().name;
-$('wordcount').textContent=S.words.length+' words';
-$('itemcount').textContent=S.items.length+' items';
-$('questcount').textContent=S.done.length+' quests';
-$('homequests').innerHTML=questRows().slice(0,3).join('')||'<div class="small">All caught up! Explore the world for more quests.</div>';
-$('homeparty').innerHTML=companions.map(c=>`<div class="list-item">
-<span>${c.name==='Will'?'🧑🏻':c.name==='Sakusa'?'🧑🏻‍🦱':c.name==='Atsumu'?'👱🏻':c.name==='Shoto'?'🧑🏻‍🦰':'🧑🏻‍🦱'}</span>
-<div class="grow">
-<b>${c.name}</b>
-<div class="small">${S.friend[c.name]||0} friendship</div>
-</div>
-</div>`).join('')}
-function region(){return regions.find(r=>r.id===S.region)||regions[0]}function unlocked(r){return S.xp>=r.unlock*35||r.unlock===0||S.done.includes('region-'+r.id)}function renderWorld(){let html='';
-for(let y=0;
-y<2;
-y++)for(let x=0;
-x<3;
-x++){let r=regions.find(z=>z.x===x&&z.y===y),ok=unlocked(r);
-html+=`<button class="zone ${ok?'':'locked'} ${S.region===r.id?'current':''} ${S.done.includes('region-'+r.id)?'done':''}" onclick="travel('${r.id}')">${ok?r.icon:'🔒'}<small>${r.name.split(' ')[0]}</small>
-</button>`}$('worldmap').innerHTML=html;
-$('maploc').textContent='📍 '+region().name;
-$('regionname').textContent=region().name.toUpperCase();
-$('regiondesc').textContent=region().desc;
-$('regionstatus').textContent=unlocked(region())?'EXPLORED':'LOCKED';
-$('coords').textContent=`Tile ${S.tile.x}, ${S.tile.y} · ${S.tile.x===3&&S.tile.y===3?'You are near the town square.':'You explored a new tile.'}`;
-$('regionlist').innerHTML=regions.map(r=>`<button class="tile" onclick="travel('${r.id}')">
-<span class="pixel-icon">${unlocked(r)?r.icon:'🔒'}</span>
-<b>${r.name}</b>
-<small>${unlocked(r)?r.desc:'Unlock by earning '+r.unlock*35+' XP'}</small>
-</button>`).join('')}
-function travel(id){let r=regions.find(z=>z.id===id);
+ $('where').textContent='📍 '+region().name;
+ $('wordcount').textContent=S.words.length+' words';
+ $('itemcount').textContent=S.items.length+' items';
+ $('questcount').textContent=S.done.filter(x=>!x.startsWith('search-')).length+' quests';
+ $('homequests').innerHTML=questRows().slice(0,3).join('')||'<div class="small">All caught up! Explore the world for more quests.</div>';
+ $('homeparty').innerHTML=companions.map((c,i)=>`<div class="list-item"><canvas class="home-sprite" width="32" height="32" id="homeSprite${i}"></canvas><div class="grow"><b>${c.name}</b><div class="small">${c.role} · ${S.friend[c.name]||0} ♥</div></div><span class="small">${S.companion===c.name?'GUIDE':''}</span></div>`).join('');
+ companions.forEach((c,i)=>drawSprite($('homeSprite'+i),i));
+}
+function region(){return regions.find(r=>r.id===S.region)||regions[0]}
+function unlocked(r){return S.xp>=r.unlock*35||r.unlock===0||S.done.includes('region-'+r.id)}
+function renderWorld(){
+ const spots={harbor:[17,68],forest:[47,23],arcade:[77,42],library:[29,43],cave:[65,76],castle:[82,15]};
+ const routes='<svg class="map-paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M17 68 Q22 48 29 43 T47 23 Q59 29 77 42 Q75 58 65 76 Q43 83 17 68 M47 23 Q66 8 82 15 M29 43 Q38 65 65 76"/></svg>';
+ let html=routes;
+ regions.forEach(r=>{
+  const [x,y]=spots[r.id],ok=unlocked(r),done=S.done.includes('region-'+r.id);
+  html+=`<button class="zone ${ok?'':'locked'} ${S.region===r.id?'current':''} ${done?'done':''}" style="left:${x}%;top:${y}%" onclick="travel('${r.id}')" aria-label="Travel to ${r.name}">${ok?r.icon:'🔒'}<small>${r.name}</small></button>`;
+ });
+ const [px,py]=spots[S.region]||spots.harbor;
+ const mx=Math.max(4,Math.min(96,px+(S.tile.x-3)*1.25)),my=Math.max(8,Math.min(92,py+(S.tile.y-3)*1.25));
+ html+=`<div class="player-pin" style="left:${mx}%;top:${my}%" title="Your position">🧍</div>`;
+ $('worldmap').innerHTML=html;
+ $('maploc').textContent='📍 '+region().name;
+ $('regionname').textContent=region().name.toUpperCase();
+ $('regiondesc').textContent=region().desc;
+ $('regionstatus').textContent=unlocked(region())?'EXPLORED':'LOCKED';
+ $('coords').textContent=`Local grid: ${S.tile.x+1}, ${S.tile.y+1} / 7 · ${S.done.includes('search-'+S.region+'-'+S.tile.x+'-'+S.tile.y)?'Already searched':'Unexplored spot'}`;
+ $('regionlist').innerHTML=regions.map(r=>`<button class="tile" onclick="travel('${r.id}')"><span class="pixel-icon">${unlocked(r)?r.icon:'🔒'}</span><b>${r.name}</b><small>${unlocked(r)?r.desc:'Unlock at '+(r.unlock*35)+' XP'}</small></button>`).join('');
+}function travel(id){let r=regions.find(z=>z.id===id);
 if(!unlocked(r)){toast('This region is locked. Complete quests to unlock it!');
 return}S.region=id;
 S.tile={x:3,y:3};
@@ -2489,28 +2534,30 @@ $('worldevent').innerHTML=`<b>FOUND!</b>
 <p>${found} Keep exploring!</p>`}addXP(5);
 save();
 renderInventory()}function openLocalQuest(){if(S.region==='harbor'){show('quests')}else if(S.region==='forest'){show('vocab')}else if(S.region==='arcade'){show('grammar')}else if(S.region==='library'){show('journal')}else if(S.region==='cave'){show('listening')}else show('exam')}
-function questRows(){return[['📚','Collect 5 vocabulary words',S.words.length>=5],
-['🧩','Complete a grammar challenge',S.done.includes('grammar')],
-['🎧','Finish a listening challenge',S.done.includes('listen')],
-['✍️','Save a journal entry',S.drafts.length>0],
-['🗺️','Explore 5 map tiles',S.done.filter(x=>x.startsWith('search-')).length>=5]] .map((q,i)=>`<div class="list-item">
-<span>${q[0]}</span>
-<div class="grow">
-<b>${q[1]}</b>
-<div class="small">${q[2]?'Completed':'Reward: 20 XP'}</div>
-</div>
-<span class="badge">${q[2]?'✓':'ACTIVE'}</span>
-</div>`)}function renderQuests(){$('storyquests').innerHTML=regions.map((r,i)=>`<div class="list-item">
-<span>${r.icon}</span>
-<div class="grow">
-<b>${r.name}</b>
-<div class="small">${r.desc}</div>
-</div>
-<span class="badge">${S.done.includes('region-'+r.id)?'✓ CLEARED':unlocked(r)?'OPEN':'LOCKED'}</span>
-</div>`).join('');
-$('dailyquests').innerHTML=questRows().join('');
-$('sidequests').innerHTML=questRows().join('')}
-let wi=0;
+const sideQuestDefs=[
+ {id:'word-scout',icon:'📚',name:'A Pocket Full of Words',desc:'Collect five new English words.',goal:'5 collected words',progress:()=>Math.min(S.words.length,5),ready:()=>S.words.length>=5,reward:35,item:'Vintage word card'},
+ {id:'friendly',icon:'💬',name:'Familiar Faces',desc:'Talk to your companions twice.',goal:'2 conversations',progress:()=>Math.min(Object.values(S.friend).reduce((a,b)=>a+b,0),2),ready:()=>Object.values(S.friend).reduce((a,b)=>a+b,0)>=2,reward:30,item:'Friendship badge'},
+ {id:'cartographer',icon:'🧭',name:'The Cartographer’s Notes',desc:'Search five different spots across the map.',goal:'5 places searched',progress:()=>Math.min(S.done.filter(x=>x.startsWith('search-')).length,5),ready:()=>S.done.filter(x=>x.startsWith('search-')).length>=5,reward:45,item:'Old map fragment'},
+ {id:'diary',icon:'📓',name:'Dear Diary',desc:'Write and save one journal entry.',goal:'1 saved entry',progress:()=>Math.min(S.drafts.length,1),ready:()=>S.drafts.length>=1,reward:25,item:'Ink bottle'},
+ {id:'grammar',icon:'🕹️',name:'Arcade Rookie',desc:'Complete a grammar challenge.',goal:'1 challenge',progress:()=>S.done.includes('grammar')?1:0,ready:()=>S.done.includes('grammar'),reward:35,item:'Arcade token'}
+];
+function renderSideQuests(){
+ $('sidequests').innerHTML=sideQuestDefs.map(q=>{
+  const done=S.done.includes('side-'+q.id),p=q.progress(),ready=q.ready();
+  return `<div class="quest-card"><div class="quest-mark">${done?'🏅':q.icon}</div><div><b>${q.name}</b><div class="small">${q.desc}</div><div class="quest-progress"><span style="width:${done?100:Math.round(p/(q.id==='word-scout'?5:q.id==='friendly'?2:q.id==='cartographer'?5:q.id==='diary'?1:1)*100)}%"></span></div><div class="small">${done?'Completed · '+q.item:p+' / '+q.goal+' · Reward: '+q.reward+' XP + '+q.item}</div></div><button class="btn ${ready&&!done?'primary':''}" ${!ready||done?'disabled':''} onclick="claimSideQuest('${q.id}')">${done?'DONE':ready?'CLAIM':'IN PROGRESS'}</button></div>`;
+ }).join('');
+}
+function claimSideQuest(id){
+ const q=sideQuestDefs.find(x=>x.id===id);if(!q||S.done.includes('side-'+id)||!q.ready())return;
+ S.done.push('side-'+id);S.items.push({name:q.item,icon:q.icon});addXP(q.reward);save();renderQuests();renderInventory();toast('Side quest complete! +'+q.reward+' XP');
+}
+function questRows(){return[['📚','Collect 5 vocabulary words',S.words.length>=5],['🧩','Complete a grammar challenge',S.done.includes('grammar')],['🎧','Finish a listening challenge',S.done.includes('listen')],['✍️','Save a journal entry',S.drafts.length>0],['🗺️','Explore 5 map tiles',S.done.filter(x=>x.startsWith('search-')).length>=5]].map(q=>`<div class="list-item"><span>${q[0]}</span><div class="grow"><b>${q[1]}</b><div class="small">${q[2]?'Completed':'Reward: 20 XP'}</div></div><span class="badge">${q[2]?'✓':'ACTIVE'}</span></div>`)}
+function renderQuests(){
+ $('storyquests').innerHTML=regions.map(r=>`<div class="list-item"><span>${r.icon}</span><div class="grow"><b>${r.name}</b><div class="small">${r.desc}</div></div><span class="badge">${S.done.includes('region-'+r.id)?'✓ CLEARED':unlocked(r)?'OPEN':'LOCKED'}</span></div>`).join('');
+ $('dailyquests').innerHTML=questRows().join('');
+ renderSideQuests();
+}
+let wi=0;let wi=0;
 function renderWord(){let w=words[wi];
 $('word').textContent=w[0];
 $('wordmeaning').textContent=w[1];
@@ -2555,31 +2602,42 @@ return `<div class="list-item">
 <b class="grow">${w}</b>
 <span class="small">${a?a[1]:''}</span>
 </div>`}).join(''):'<div class="empty">Your collection is waiting for its first words.</div>'}
-function renderParty(){$('partylist').innerHTML=companions.map((c,i)=>`<div class="companion">
-<canvas class="sprite" width="16" height="16" id="sprite${i}">
-</canvas>
-<div style="flex:1">
-<b>${c.name}</b>
-<div class="small">${c.role}</div>
-<div class="small">Friendship: ${S.friend[c.name]||0} ♥</div>
-</div>
-<button class="btn" onclick="talk('${c.name}')">TALK</button>
-<button class="btn ${S.companion===c.name?'primary':''}" onclick="choose('${c.name}')">${S.companion===c.name?'ACTIVE':'CHOOSE'}</button>
-</div>`).join('');
-companions.forEach((c,i)=>drawSprite($('sprite'+i),i));
-let c=companions.find(x=>x.name===S.companion);
-$('activecompanion').innerHTML=`<b>${c.name}</b>
-<p class="muted">${c.line}</p>
-<span class="tag">Friendship level ${S.friend[c.name]||0}</span>`}function drawSprite(canvas,i){let ctx=canvas.getContext('2d');
-let palettes=[['#402b4e','#d7a8a0','#513c35','#b77b8f'],
-['#182b40','#d8b49a','#292d37','#8ac8d5'],
-['#d7a75f','#f0c39e','#b36c38','#fff0bb'],
-['#a8d7e8','#e5c4ad','#38455c','#df8f9b'],
-['#1d2939','#d9b69f','#202936','#8aab9c']][i];
-let pattern=['0000011111000000','0000111111100000','0000112211100000','0000112211100000','0000011111000000','0000333333000000','0003333333300000','0003333333300000','0000333333000000','0000044440000000','0000444444000000','0000444444000000','0000044440000000','0000044004400000','0000440000440000','0000000000000000'];
-ctx.clearRect(0,0,16,16);
-pattern.forEach((row,y)=>[...row].forEach((v,x)=>{if(v!=='0'){ctx.fillStyle=palettes[+v-1];
-ctx.fillRect(x,y,1,1)}}))}function choose(n){S.companion=n;
+function renderParty(){
+ $('partylist').innerHTML=companions.map((c,i)=>`<div class="companion"><canvas class="sprite" width="32" height="32" id="sprite${i}"></canvas><div class="party-info"><b>${c.name}</b><div class="small">${c.role}</div><div class="small">Friendship: ${S.friend[c.name]||0} ♥</div></div><div class="party-actions"><button class="btn" onclick="talk('${c.name}')">TALK</button><button class="btn ${S.companion===c.name?'primary':''}" onclick="choose('${c.name}')">${S.companion===c.name?'YOUR GUIDE':'CHOOSE GUIDE'}</button></div></div>`).join('');
+ companions.forEach((c,i)=>drawSprite($('sprite'+i),i));
+ let c=companions.find(x=>x.name===S.companion)||companions[0];
+ $('activecompanion').innerHTML=`<div class="row" style="align-items:center;gap:12px"><canvas class="sprite" width="32" height="32" id="activeSprite"></canvas><div><b>${c.name} · YOUR CURRENT GUIDE</b><p class="muted">${c.line}</p><span class="tag">Friendship level ${S.friend[c.name]||0}</span></div></div>`;
+ drawSprite($('activeSprite'),companions.indexOf(c));
+}
+function drawSprite(canvas,i){
+ if(!canvas)return;
+ const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,32,32);
+ const P=[
+  {hair:'#6a493c',skin:'#f0c5ad',coat:'#8a6c9e',accent:'#d8b8d7',style:0},
+  {hair:'#282d3c',skin:'#e6c1a8',coat:'#426a78',accent:'#c9dce1',style:1},
+  {hair:'#e4b45c',skin:'#f2c7a3',coat:'#b36a4b',accent:'#ffe1a0',style:2},
+  {hair:'#e9e3dc',skin:'#f0c9b1',coat:'#6f9bb2',accent:'#c96e78',style:3},
+  {hair:'#202b38',skin:'#eac4ad',coat:'#486d61',accent:'#a6c4a6',style:4}
+ ][i]||{hair:'#60485c',skin:'#edc4b0',coat:'#8a6c9e',accent:'#d8b8d7',style:0};
+ const px=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
+ // shadow + legs
+ px(8,28,16,3,'#211b2c');px(10,24,4,5,'#29283b');px(18,24,4,5,'#29283b');
+ // coat silhouette
+ px(7,17,18,9,P.coat);px(9,16,14,9,P.coat);px(14,18,4,8,P.accent);
+ // neck + face
+ px(13,14,6,5,P.skin);px(9,7,14,11,P.skin);px(8,10,2,5,P.skin);px(22,10,2,5,P.skin);
+ // hair cap / unique silhouettes
+ if(i===0){px(8,5,16,5,P.hair);px(7,8,3,7,P.hair);px(22,8,3,7,P.hair);px(10,8,5,3,P.hair);px(17,7,5,4,P.hair);px(8,3,5,4,P.hair)}
+ if(i===1){px(8,4,16,5,P.hair);px(7,7,3,8,P.hair);px(22,7,3,8,P.hair);px(11,8,4,2,P.hair);px(17,7,5,3,P.hair);px(9,2,4,4,P.hair)}
+ if(i===2){px(8,5,16,5,P.hair);px(7,8,3,8,P.hair);px(22,8,3,8,P.hair);px(10,7,5,3,P.hair);px(17,7,5,3,P.hair);px(23,5,3,8,P.hair);px(7,4,4,4,P.hair)}
+ if(i===3){px(8,5,16,5,P.hair);px(7,8,3,8,P.hair);px(22,8,3,8,P.hair);px(10,7,5,3,P.hair);px(17,7,5,3,P.hair);px(8,3,5,4,P.hair);px(20,3,4,4,P.hair)}
+ if(i===4){px(8,5,16,5,P.hair);px(7,8,3,8,P.hair);px(22,8,3,8,P.hair);px(10,7,5,3,P.hair);px(17,7,5,3,P.hair);px(8,3,4,4,P.hair);px(20,4,4,3,P.hair)}
+ // eyes, highlights and tiny accessories
+ px(11,12,2,2,'#302637');px(19,12,2,2,'#302637');px(12,12,1,1,'#fff0d9');px(20,12,1,1,'#fff0d9');
+ if(i===3){px(22,16,3,2,'#d46e78');}if(i===2){px(7,17,3,2,'#f1d18d');}
+ px(4,29,24,1,'#d4a2a0');
+}
+function choose(n)function choose(n){S.companion=n;
 save();
 renderParty();
 toast(n+' joined your party')}function talk(n){let c=companions.find(x=>x.name===n);S.friend[n]=(S.friend[n]||0)+1;
