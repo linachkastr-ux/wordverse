@@ -641,17 +641,29 @@ border-color:#9a7474}
 
 
 /* WORLDVERSE 2000s RPG rebuild */
-.worldmap{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.55/1;min-height:290px;border:3px solid #d5a5a0;border-radius:12px;background:linear-gradient(145deg,#4c5870 0%,#65718a 48%,#39475e 100%);box-shadow:inset 0 0 0 5px rgba(32,22,34,.5),0 10px 28px #160c16aa}
-.worldmap:before{content:"";position:absolute;inset:0;display:none}
-.map-paths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:1;z-index:1}
+.worldmap{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.55/1;min-height:290px;border:3px solid #d5a5a0;border-radius:12px;background:
+radial-gradient(ellipse at 18% 82%,#f3bd9a 0 7%,transparent 7.5%),
+radial-gradient(ellipse at 28% 28%,#7c916f 0 11%,transparent 11.5%),
+radial-gradient(ellipse at 52% 54%,#8c9b71 0 19%,transparent 19.5%),
+radial-gradient(ellipse at 76% 34%,#9a9c7a 0 13%,transparent 13.5%),
+radial-gradient(ellipse at 80% 79%,#8d9c76 0 12%,transparent 12.5%),
+linear-gradient(145deg,#443e67,#6e5878 42%,#353b62);
+box-shadow:inset 0 0 0 5px rgba(32,22,34,.5),0 10px 28px #160c16aa}
+.worldmap:before{content:"";position:absolute;inset:5% 7%;z-index:-1;background:
+radial-gradient(ellipse at 20% 65%,#8e9b73 0 15%,#596b5a 16%,transparent 17%),
+radial-gradient(ellipse at 50% 47%,#a2a27b 0 23%,#66785d 24%,transparent 25%),
+radial-gradient(ellipse at 78% 34%,#9e9d7c 0 14%,#596b5a 15%,transparent 16%),
+radial-gradient(ellipse at 75% 78%,#a6a17b 0 11%,#5f735e 12%,transparent 13%)}
+.worldmap:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.34;pointer-events:none;background-image:radial-gradient(#ffe6b4 1px,transparent 1.5px);background-size:27px 25px}
+.map-paths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
 .map-paths path{fill:none;stroke:#e6c18c;stroke-width:1.5;stroke-dasharray:2 2;stroke-linecap:round}
-.zone{position:absolute;z-index:2;transform:translate(-50%,-50%);width:clamp(74px,18%,128px);min-height:49px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px solid #f0c4a0;border-radius:9px;background:linear-gradient(180deg,#49334d,#2a2238);box-shadow:3px 4px 0 #211729;color:#fff4e8;font-size:19px;z-index:2;transition:transform .15s,filter .15s}
+.zone{position:absolute;transform:translate(-50%,-50%);width:clamp(74px,18%,128px);min-height:49px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px solid #f0c4a0;border-radius:9px;background:linear-gradient(180deg,#49334d,#2a2238);box-shadow:3px 4px 0 #211729;color:#fff4e8;font-size:19px;z-index:2;transition:transform .15s,filter .15s}
 .zone:active{transform:translate(-50%,-50%) scale(.94)}
 .zone small{font-size:8px;line-height:1.1;color:#ffe1ca;text-shadow:1px 1px #352238}
 .zone.current{outline:3px solid #ffe3a3;box-shadow:0 0 0 5px #f4c18b55,3px 4px 0 #211729;z-index:4}
 .zone.done{border-color:#b9d1a2}
 .zone.locked{filter:grayscale(.85);opacity:.7;background:linear-gradient(#383344,#252433)}
-.player-pin{position:absolute;z-index:4;transform:translate(-50%,-120%);font-size:18px;filter:drop-shadow(0 2px 2px #1a101a);pointer-events:none;animation:pinbob 1.2s ease-in-out infinite}
+.player-pin{position:absolute;z-index:5;transform:translate(-50%,-120%);font-size:18px;filter:drop-shadow(0 2px 2px #1a101a);pointer-events:none;animation:pinbob 1.2s ease-in-out infinite}
 @keyframes pinbob{50%{transform:translate(-50%,-145%)}}
 .map-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:9px;color:#f4d8c8;padding:8px 2px}
 .map-help{font-size:11px;color:#f1d8ce;line-height:1.55;margin:7px 2px 12px}
@@ -702,19 +714,12 @@ border-color:#9a7474}
 @media(max-width:600px){.start-scene{min-height:410px;padding:18px 12px 12px}.scene-castle{right:18%;font-size:90px;bottom:132px}.home-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.home-lower{grid-template-columns:1fr}.start-party .home-sprite{width:38px;height:38px}.start-party .list-item .small{font-size:7px}}
 
 
-/* WORDVERSE repair pack */
-.worldmap{display:block!important;position:relative!important;isolation:isolate;overflow:hidden;min-height:320px;aspect-ratio:1.15/1;background:linear-gradient(145deg,#46536d,#68728a 52%,#38465e)!important;border:3px solid #d5a5a0;border-radius:13px}
-.worldmap:before{content:none!important}
-.worldmap:after{z-index:0!important;background-image:radial-gradient(rgba(255,230,180,.32) 1px,transparent 1.5px)!important;background-size:27px 25px!important}
-.map-paths{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:1}
-.map-paths .land{fill:#899977;stroke:#e5c29a;stroke-width:1.5}.map-paths .land2{fill:#8c9b7a;stroke:#e5c29a;stroke-width:1.1}.map-paths .road{stroke:#f3d4a3;stroke-width:1.9;stroke-dasharray:1.5 2}.map-paths .river{stroke:#9bcbd0;stroke-width:2.8}
-.worldmap .zone{position:absolute!important;z-index:2;transform:translate(-50%,-50%);width:clamp(74px,18%,128px);min-height:48px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px solid #f0c4a0;border-radius:9px;background:linear-gradient(180deg,#49334d,#2a2238);box-shadow:3px 4px 0 #211729;color:#fff4e8;font-size:18px}
-.worldmap .zone small{font-size:8px;line-height:1.1;color:#ffe1ca}.worldmap .zone.current{outline:3px solid #ffe3a3;z-index:4}.worldmap .player-pin{position:absolute;z-index:5;transform:translate(-50%,-120%);font-size:18px;pointer-events:none}
-#partylist{display:grid;gap:10px;margin-top:14px}#partylist .companion{display:flex!important;visibility:visible!important;opacity:1!important;min-height:108px;align-items:center;flex-wrap:wrap}#partylist .sprite,#activecompanion .sprite{width:76px;height:76px;flex:0 0 76px;image-rendering:pixelated}#activecompanion{min-height:100px}
-#wordanswers{display:grid;gap:8px;margin-top:12px}#wordanswers .option{display:block!important;width:100%;min-height:44px;text-align:left;background:rgba(48,34,37,.9);border:1px solid #806267;color:#f7eee9;padding:12px;border-radius:9px;font-size:14px}
-.iceberg-heading{margin-top:24px}.iceberg-intro{margin:0 2px 12px}.iceberg-card{padding:16px;border:1px solid rgba(235,195,181,.3);border-radius:16px;background:rgba(35,25,28,.84);backdrop-filter:blur(12px)}.iceberg-top{display:flex;justify-content:space-between;align-items:center}.iceberg-number,.iceberg-mini>span:first-child{font-size:10px;letter-spacing:1.5px;color:#e5b7ad}.iceberg-card h3{font:700 26px Georgia,serif;color:#f0c6c1;margin:10px 0 4px}.iceberg-visual{position:relative;overflow:hidden;margin:16px 0 12px;padding:10px 8px 8px;min-height:225px;background:linear-gradient(180deg,#6e8793 0 28%,#29495b 28% 100%);border-radius:12px;text-align:center}.iceberg-water{position:absolute;top:28%;left:0;right:0;border-top:2px dashed #c3d9d4}.iceberg-peak{position:relative;margin:0 auto 7px;width:42%;padding:12px 4px;background:#d9e3dc;color:#283b48;clip-path:polygon(50% 0,100% 100%,0 100%);font-size:9px;font-weight:800;padding-top:22px}.iceberg-layer{position:relative;margin:4px auto;padding:7px 4px;width:62%;font-size:9px;font-weight:700;color:#edf0e9;background:#426879;clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}.iceberg-layer.l3{width:72%;background:#34576b}.iceberg-layer.l4{width:84%;background:#294b60}.iceberg-layer.l5{width:96%;background:#203d52}.iceberg-card details{border-top:1px solid rgba(235,195,181,.18);padding:11px 2px}.iceberg-card summary{cursor:pointer;color:#f0c6c1;font-size:13px;font-weight:700}.iceberg-card details p{font-size:12px;line-height:1.6;color:#e3d1ca;margin:9px 0 2px}.iceberg-grid{display:grid;gap:9px;margin-top:10px}.iceberg-mini{display:grid;grid-template-columns:1fr auto;gap:5px 10px;padding:13px;border:1px solid rgba(235,195,181,.22);border-radius:12px;background:rgba(35,25,28,.78)}.iceberg-mini b{font:700 18px Georgia,serif;color:#f0c6c1}.iceberg-mini small{grid-column:1/-1;color:#e0cbc5}.iceberg-mini .tag{grid-column:2;grid-row:1/3;align-self:center}
-@media(max-width:520px){.worldmap{min-height:290px!important}.worldmap .zone{width:27%;min-height:45px;font-size:15px}.worldmap .zone small{font-size:7px}.iceberg-grid{grid-template-columns:1fr}}
-
+/* Stable map + party + iceberg styles */
+.map-wrap{position:relative}.worldmap{position:relative;isolation:isolate;min-height:290px;aspect-ratio:1.15/1;background:linear-gradient(145deg,#46536d,#68728a 52%,#38465e);border-radius:10px;overflow:hidden}
+.worldmap:after{z-index:0}.map-paths{z-index:1}.map-paths .land{fill:#899977;stroke:#e5c29a;stroke-width:1.5;stroke-dasharray:none}.map-paths .land2{fill:#8c9b7a;stroke:#e5c29a;stroke-width:1.1;stroke-dasharray:none}.map-paths .ridge{fill:none;stroke:#c5b18a;stroke-width:1.2;stroke-dasharray:1 1}.map-paths .river{fill:none;stroke:#9bcbd0;stroke-width:2.8;stroke-dasharray:none}.map-paths .road{fill:none;stroke:#f3d4a3;stroke-width:1.9;stroke-dasharray:1.5 2}
+.worldmap .zone{z-index:2}.worldmap .player-pin{z-index:5}
+#partylist{display:grid;gap:10px}#partylist .companion{display:flex;visibility:visible;opacity:1;min-height:100px;align-items:center;flex-wrap:wrap}#activecompanion{min-height:100px}#partylist .sprite,#activecompanion .sprite{width:76px;height:76px;flex:0 0 76px;image-rendering:pixelated}
+.iceberg-card{margin-top:12px;padding:15px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#243b4d,#182733);color:#f4e8e2}.iceberg-card h3{font:700 22px Georgia,serif;color:#f0c6c1;margin:8px 0}.iceberg-card details{padding:10px 2px;border-top:1px solid #ffffff24}.iceberg-card summary{cursor:pointer;color:#f1c8b7;font-weight:700;font-size:12px}.iceberg-card details p{font-size:12px;line-height:1.6}.iceberg-visual{position:relative;overflow:hidden;min-height:210px;padding:10px 8px;background:linear-gradient(#78929b 0 30%,#29495b 30% 100%);border-radius:10px;text-align:center}.iceberg-water{position:absolute;top:30%;left:0;right:0;border-top:2px dashed #d2e3dd}.iceberg-peak{position:relative;width:42%;margin:0 auto 6px;padding:25px 3px 8px;background:#d9e3dc;color:#283b48;clip-path:polygon(50% 0,100% 100%,0 100%);font-size:9px;font-weight:800}.iceberg-layer{position:relative;width:60%;margin:4px auto;padding:7px 3px;background:#426879;color:#edf0e9;clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);font-size:9px;font-weight:700}.iceberg-layer.l3{width:72%;background:#34576b}.iceberg-layer.l4{width:84%;background:#294b60}.iceberg-layer.l5{width:96%;background:#203d52}.iceberg-next{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:10px;color:var(--pink)}
 </style>
 </head>
 <body>
@@ -842,31 +847,25 @@ border-color:#9a7474}
 </div>
 <div class="small muted" id="dictcount">
 </div>
-<div class="section-head iceberg-heading">
-<h2>WORD ICEBERGS</h2><small class="muted">from the surface to the deep ocean · B1–C1</small>
-</div>
-<p class="muted iceberg-intro">One word, five layers: meaning, synonyms, opposites, natural combinations and the hidden nuances you rarely learn from a textbook.</p>
-<div class="iceberg-card">
- <div class="iceberg-top"><span class="iceberg-number">01 · ICEBERG</span><span class="tag">OPEN</span></div>
- <h3>OVERWHELMED</h3><p class="muted">Когда всего слишком много — дел, эмоций, впечатлений или ответственности.</p>
- <div class="iceberg-visual" aria-label="Five layers of an iceberg"><div class="iceberg-water"></div><div class="iceberg-peak">01 · SURFACE</div><div class="iceberg-layer l2">02 · SYNONYMS</div><div class="iceberg-layer l3">03 · OPPOSITES</div><div class="iceberg-layer l4">04 · COLLOCATIONS</div><div class="iceberg-layer l5">05 · DEEP OCEAN</div></div>
- <details open><summary>01 · Surface meaning</summary><p><b>overwhelmed</b> /ˌəʊvəˈwelmd/ — подавленный, перегруженный, ошеломлённый.</p><p><i>I feel overwhelmed by all these deadlines.</i> — Меня подавляет количество дедлайнов.</p></details>
- <details><summary>02 · Synonyms & shades</summary><p><b>overloaded</b> — перегруженный задачами; <b>swamped</b> — заваленный делами; <b>overcome</b> — охваченный сильным чувством; <b>stunned</b> — ошеломлённый неожиданностью.</p></details>
- <details><summary>03 · Opposites</summary><p><b>composed</b> — собранный и спокойный; <b>in control</b> — контролирующий ситуацию; <b>unfazed</b> — невозмутимый; <b>at ease</b> — чувствующий себя свободно.</p></details>
- <details><summary>04 · Collocations & patterns</summary><p><b>feel overwhelmed by</b> something · <b>be overwhelmed with</b> work/emotion · <b>an overwhelming majority</b> — подавляющее большинство · <b>overwhelming evidence</b> — неопровержимые доказательства.</p></details>
- <details><summary>05 · Deep ocean: hidden nuance</summary><p><b>Overwhelming</b> не всегда отрицательное: <i>an overwhelming sense of joy</i> — всепоглощающее чувство радости. А <i>to overwhelm someone with kindness</i> — буквально «ошеломить кого-то добротой».</p><p><b>Remember:</b> overwhelmed describes the person’s state; overwhelming describes the thing causing that state.</p></details>
-</div>
-<div class="iceberg-grid">
- <div class="iceberg-mini"><span>02 · EMOTIONS</span><b>LONGING</b><small>тоска, сильное желание чего-то недостающего</small><span class="tag">NEXT</span></div>
- <div class="iceberg-mini"><span>03 · SOCIAL LIFE</span><b>AWKWARD</b><small>неловкий — и о ситуации, и о человеке</small><span class="tag">NEXT</span></div>
- <div class="iceberg-mini"><span>04 · CHARACTER</span><b>RESILIENT</b><small>стойкий, умеющий восстанавливаться после трудностей</small><span class="tag">NEXT</span></div>
-</div>
 <div class="section-head">
 <h2>MY COLLECTION</h2>
 <input id="wordsearch" class="input" placeholder="Search collected words…" oninput="renderCollection()" style="max-width:180px">
 </div>
 <div id="collection" class="panel">
 </div>
+<div class="section-head"><h2>WORD ICEBERGS</h2><span class="tag">GO DEEPER</span></div>
+<p class="muted">Explore one word layer by layer: meaning, synonyms, opposites, collocations and hidden nuances.</p>
+<div class="iceberg-card">
+ <div class="iceberg-visual"><div class="iceberg-water"></div><div class="iceberg-peak">01 · SURFACE</div><div class="iceberg-layer l2">02 · SYNONYMS</div><div class="iceberg-layer l3">03 · OPPOSITES</div><div class="iceberg-layer l4">04 · COLLOCATIONS</div><div class="iceberg-layer l5">05 · DEEP OCEAN</div></div>
+ <h3>OVERWHELMED</h3><p class="muted">подавленный, перегруженный, ошеломлённый</p>
+ <details open><summary>01 · Surface meaning</summary><p><b>overwhelmed</b> /ˌəʊvəˈwelmd/ — когда задач, эмоций или впечатлений становится слишком много.</p><p><i>I feel overwhelmed by all these deadlines.</i> — Меня подавляет количество дедлайнов.</p></details>
+ <details><summary>02 · Synonyms & shades</summary><p><b>overloaded</b> — перегруженный задачами; <b>swamped</b> — заваленный делами; <b>overcome</b> — охваченный сильным чувством; <b>stunned</b> — ошеломлённый неожиданностью.</p></details>
+ <details><summary>03 · Opposites</summary><p><b>composed</b> — собранный; <b>in control</b> — контролирующий ситуацию; <b>unfazed</b> — невозмутимый; <b>at ease</b> — спокойный и непринуждённый.</p></details>
+ <details><summary>04 · Collocations</summary><p><b>feel overwhelmed by</b> something · <b>be overwhelmed with</b> work · <b>an overwhelming majority</b> — подавляющее большинство · <b>overwhelming evidence</b> — неопровержимые доказательства.</p></details>
+ <details><summary>05 · Deep ocean</summary><p><b>Overwhelming</b> бывает и положительным: <i>an overwhelming sense of joy</i> — всепоглощающее чувство радости.</p><p><b>Overwhelmed</b> describes the person’s state; <b>overwhelming</b> describes what causes it.</p></details>
+</div>
+<div class="iceberg-next"><b>COMING NEXT</b><span>LONGING · AWKWARD · RESILIENT · BITTERSWEET</span></div>
+
 </section>
 <section id="quests" class="screen">
 <div class="section-head">
@@ -2440,17 +2439,7 @@ const egeTasks=[['The discovery was a major ______ for the research team. (ACHIE
 ['It is ______ to finish everything today. (POSSIBLE)','impossible']];
 
 let S=load();
-function load(){
- let saved={};try{saved=JSON.parse(localStorage.getItem('wordverse-rpg-save'))||{}}catch(e){}
- const base=fresh();
- const merged={...base,...saved};
- merged.tile={...base.tile,...(saved.tile||{})};
- merged.friend={...base.friend,...(saved.friend||{})};
- for(const key of ['words','items','done','skills','drafts']) if(!Array.isArray(merged[key])) merged[key]=[];
- if(!regions.some(r=>r.id===merged.region)) merged.region='harbor';
- if(!companions.some(c=>c.name===merged.companion)) merged.companion='Will';
- return merged;
-}function fresh(){return{xp:0,words:[],items:[],done:[],region:'harbor',tile:{x:3,y:3},companion:'Will',friend:{},skill:0,skills:[],drafts:[],daily:today,grammarIndex:0,egeIndex:0,examCorrect:0,examTotal:0,story:0}}function save(){localStorage.setItem('wordverse-rpg-save',JSON.stringify(S));
+function load(){try{const old=JSON.parse(localStorage.getItem('wordverse-rpg-save'))||{};const base=fresh();const merged={...base,...old};merged.tile={...base.tile,...(old.tile||{})};merged.friend={...base.friend,...(old.friend||{})};for(const k of ['words','items','done','skills','drafts'])if(!Array.isArray(merged[k]))merged[k]=[];if(!regions.some(x=>x.id===merged.region))merged.region='harbor';if(!companions.some(x=>x.name===merged.companion))merged.companion='Will';return merged}catch(e){return fresh()}}function fresh(){return{xp:0,words:[],items:[],done:[],region:'harbor',tile:{x:3,y:3},companion:'Will',friend:{},skill:0,skills:[],drafts:[],daily:today,grammarIndex:0,egeIndex:0,examCorrect:0,examTotal:0,story:0}}function save(){localStorage.setItem('wordverse-rpg-save',JSON.stringify(S));
 renderStats()}function toast(t){$('toast').textContent=t;
 $('toast').style.display='block';
 setTimeout(()=>$('toast').style.display='none',1900)}function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));
@@ -2734,24 +2723,9 @@ const topics=['Describe a place where you feel completely relaxed.','Talk about 
 let ti=0;
 function newSpeaking(){ti=(ti+1)%topics.length;
 $('speakingprompt').textContent=topics[ti]}
-function renderQuestsOnStart(){renderQuests()}function renderAll(){
- const jobs=[renderStats,renderHome,renderWorld,renderWord,renderParty,renderInventory,renderQuests,renderSkills,renderGrammar,renderEge,renderDrafts];
- const errors=[];
- jobs.forEach(fn=>{try{fn()}catch(err){errors.push(fn.name+': '+err.message);console.error('WORDVERSE render error',fn.name,err)}});
- if(errors.length) console.warn('Some WORDVERSE panels could not render:',errors);
-}
+function renderQuestsOnStart(){renderQuests()}function renderAll(){const jobs=[renderStats,renderHome,renderWorld,renderWord,renderParty,renderInventory,renderQuests,renderSkills,renderGrammar,renderEge,renderDrafts];jobs.forEach(fn=>{try{fn()}catch(err){console.error('WORDVERSE panel failed:',fn.name,err)}})}
 renderAll();
 
 </script>
 </body>
 </html>
-/* Hotfix: visible map layers and resilient panel rendering */
-.worldmap:after{z-index:0;background-image:radial-gradient(rgba(255,230,180,.28) 1px,transparent 1.5px);background-size:27px 25px}
-.map-paths .land{fill:#879875;stroke:#e5c29a;stroke-width:1.5}
-.map-paths .land2{fill:#8c9b7a;stroke:#e5c29a;stroke-width:1.1}
-.map-paths .road{stroke:#f3d4a3;stroke-width:1.9;stroke-dasharray:1.5 2}
-.map-paths .river{stroke:#9bcbd0;stroke-width:2.8}
-#partylist{display:grid;gap:10px;margin-top:16px}
-#partylist .companion{display:flex;min-height:112px;visibility:visible;opacity:1}
-#activecompanion{min-height:112px;display:block}
-#activecompanion:empty:after{content:'Choose a companion below to make them your guide.';display:block;color:#e0cbc5;font-size:12px;padding:22px 4px}
