@@ -2721,7 +2721,48 @@ const topics=['Describe a place where you feel completely relaxed.','Talk about 
 let ti=0;
 function newSpeaking(){ti=(ti+1)%topics.length;
 $('speakingprompt').textContent=topics[ti]}
-function renderQuestsOnStart(){renderQuests()}function renderAll(){const jobs=[renderStats,renderHome,renderWorld,renderWord,renderParty,renderIceberg,renderInventory,renderQuests,renderSkills,renderGrammar,renderEge,renderDrafts];jobs.forEach(fn=>{try{fn()}catch(err){console.error('WORDVERSE panel failed:',fn.name,err)}})}
+function renderQuestsOnStart(){renderQuests()}
+/* WORDVERSE temporary diagnostics: reports hidden render errors and failed button actions */
+window.__wvDiagLog = window.__wvDiagLog || [];
+window.__wvDiagAdd = function(message){
+  try{
+    const line = new Date().toLocaleTimeString() + ' — ' + String(message);
+    window.__wvDiagLog.push(line);
+    if(window.__wvDiagLog.length>18) window.__wvDiagLog.shift();
+    const out=document.getElementById('wvDiagOutput');
+    if(out) out.value=window.__wvDiagLog.join('\\n');
+  }catch(e){}
+};
+window.addEventListener('error',function(e){
+  window.__wvDiagAdd('JS ERROR: '+(e.message||'unknown')+' | '+(e.filename||'')+':'+(e.lineno||'?')+':'+(e.colno||'?'));
+});
+window.addEventListener('unhandledrejection',function(e){
+  const reason=e.reason;
+  window.__wvDiagAdd('PROMISE ERROR: '+(reason&&reason.stack?reason.stack:String(reason)));
+});
+document.addEventListener('click',function(e){
+  const el=e.target&&e.target.closest?e.target.closest('button,[role="button"],.zone'):null;
+  if(!el || el.id==='wvDiagToggle' || el.id==='wvDiagClose') return;
+  const label=(el.innerText||el.getAttribute('aria-label')||el.id||'button').trim().replace(/\\s+/g,' ').slice(0,90);
+  const handler=el.getAttribute('onclick')||el.getAttribute('data-action')||'no inline handler';
+  window.__wvDiagAdd('CLICK: '+label+' | handler: '+handler);
+},true);
+(function(){
+  if(document.getElementById('wvDiagToggle')) return;
+  const style=document.createElement('style');
+  style.textContent='#wvDiagToggle{position:fixed;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:99999;background:#f0c6c1;color:#24191d;border:2px solid #6d424b;border-radius:8px;padding:8px 10px;font:700 10px ui-monospace,monospace;box-shadow:2px 3px 0 #211729}#wvDiagPanel{display:none;position:fixed;inset:12% 5% auto;z-index:100000;background:#21191e;color:#fff0e8;border:2px solid #e0aaa5;border-radius:12px;padding:14px;box-shadow:0 10px 40px #000b}#wvDiagPanel textarea{width:100%;height:190px;background:#120f12;color:#fff0e8;border:1px solid #98757b;padding:9px;font:11px ui-monospace,monospace;white-space:pre-wrap}#wvDiagPanel button{background:#93636a;color:white;border:1px solid #e0aaa5;border-radius:7px;padding:8px;margin:6px 6px 0 0;font:700 11px ui-monospace,monospace}';
+  document.head.appendChild(style);
+  const toggle=document.createElement('button');
+  toggle.id='wvDiagToggle';toggle.type='button';toggle.textContent='ПРОВЕРКА';
+  const panel=document.createElement('div');panel.id='wvDiagPanel';
+  panel.innerHTML='<b>WORDVERSE · ДИАГНОСТИКА</b><p style="font:11px ui-monospace,monospace;line-height:1.5">Нажми проблемную кнопку в игре, затем открой этот отчёт. Скопируй текст из поля и пришли сюда сообщением.</p><textarea id="wvDiagOutput" readonly></textarea><button id="wvDiagRefresh" type="button">ОБНОВИТЬ ОТЧЁТ</button><button id="wvDiagClose" type="button">ЗАКРЫТЬ</button>';
+  document.body.appendChild(toggle);document.body.appendChild(panel);
+  toggle.addEventListener('click',function(){panel.style.display='block';const out=document.getElementById('wvDiagOutput');out.value=window.__wvDiagLog.join('\\n')||'Ошибок пока не записано. Нажми проблемную кнопку и снова открой отчёт.'});
+  panel.querySelector('#wvDiagClose').addEventListener('click',function(){panel.style.display='none'});
+  panel.querySelector('#wvDiagRefresh').addEventListener('click',function(){const out=document.getElementById('wvDiagOutput');out.value=window.__wvDiagLog.join('\\n')||'Ошибок пока не записано. Нажми проблемную кнопку и снова открой отчёт.'});
+  window.__wvDiagAdd('Диагностика запущена; JS-файл загрузился.');
+})();
+function renderAll(){const jobs=[renderStats,renderHome,renderWorld,renderWord,renderParty,renderIceberg,renderInventory,renderQuests,renderSkills,renderGrammar,renderEge,renderDrafts];jobs.forEach(fn=>{try{fn()}catch(err){console.error('WORDVERSE panel failed:',fn.name,err);window.__wvDiagAdd('RENDER ERROR in '+fn.name+': '+(err&&err.stack?err.stack:String(err)))}})}
 renderAll();
 
 </script>
