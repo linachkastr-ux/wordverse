@@ -686,6 +686,7 @@ radial-gradient(ellipse at 75% 78%,#a6a17b 0 11%,#5f735e 12%,transparent 13%)}
 .map-wrap{padding:10px}
 @media(max-width:520px){.worldmap{min-height:270px;aspect-ratio:1.08/1}.zone{width:26%;min-height:46px;font-size:16px}.zone small{font-size:7px}.party-actions{width:100%}.companion{flex-wrap:wrap}.party-info{flex:1 1 calc(100% - 100px)}}
 
+.map-paths .land{fill:#73866b;stroke:#d8b58c;stroke-width:1.4}.map-paths .land2{fill:#78886d;stroke:#d8b58c;stroke-width:1}.map-paths .ridge{fill:none;stroke:#b9b8a0;stroke-width:2;stroke-linecap:square;opacity:.85}.map-paths .river{fill:none;stroke:#8ab5bd;stroke-width:2.4;stroke-linecap:round}.map-paths .road{fill:none;stroke:#e9c28e;stroke-width:1.7;stroke-dasharray:1.5 2;stroke-linecap:round}.map-paths .trees{fill:#425e4d;stroke:#b4ad7e;stroke-width:.35}
 /* retro RPG title screen */
 .start-scene{position:relative;overflow:hidden;isolation:isolate;min-height:440px;padding:24px 20px 16px;border:2px solid #e0b0a7;border-radius:16px;background:linear-gradient(180deg,#5b4b72 0%,#b87883 48%,#e0a17e 70%,#57445c 71%,#28233c 100%);box-shadow:0 12px 35px #160c18aa}
 .start-scene:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 34px,#ffffff08 35px 36px),linear-gradient(180deg,transparent 52%,#24243d 53% 100%)}
@@ -2454,7 +2455,7 @@ function region(){return regions.find(r=>r.id===S.region)||regions[0]}
 function unlocked(r){return S.xp>=r.unlock*35||r.unlock===0||S.done.includes('region-'+r.id)}
 function renderWorld(){
  const spots={harbor:[17,68],forest:[47,23],arcade:[77,42],library:[29,43],cave:[65,76],castle:[82,15]};
- const routes='<svg class="map-paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M17 68 Q22 48 29 43 T47 23 Q59 29 77 42 Q75 58 65 76 Q43 83 17 68 M47 23 Q66 8 82 15 M29 43 Q38 65 65 76"/></svg>';
+ const routes='<svg class="map-paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="land" d="M4 61 Q7 48 19 43 Q24 31 36 34 Q42 20 53 24 Q61 18 70 27 Q82 23 89 36 Q97 48 87 58 Q91 69 80 77 Q70 87 58 80 Q47 92 35 82 Q24 88 17 77 Q5 75 4 61Z"/><path class="land2" d="M9 19 Q14 11 22 15 Q28 20 22 27 Q15 31 9 25Z M74 7 Q82 2 88 9 L85 17 77 17Z M3 84 Q9 79 14 84 L12 91 5 92Z"/><path class="ridge" d="M34 35 l5 -8 5 8 5 -11 6 12 M68 29 l5 -9 5 11 4 -7 5 10"/><path class="river" d="M49 24 Q57 38 51 49 T60 66 Q66 73 59 82"/><path class="road" d="M17 68 Q22 48 29 43 T47 23 Q59 29 77 42 Q75 58 65 76 Q43 83 17 68 M47 23 Q66 8 82 15 M29 43 Q38 65 65 76"/><g class="trees"><circle cx="23" cy="49" r="1.5"/><circle cx="26" cy="53" r="1.3"/><circle cx="39" cy="31" r="1.5"/><circle cx="43" cy="35" r="1.4"/><circle cx="57" cy="29" r="1.5"/><circle cx="61" cy="33" r="1.4"/><circle cx="72" cy="59" r="1.6"/><circle cx="77" cy="63" r="1.4"/><circle cx="39" cy="75" r="1.6"/><circle cx="45" cy="78" r="1.4"/></g></svg>';
  let html=routes;
  regions.forEach(r=>{
   const [x,y]=spots[r.id],ok=unlocked(r),done=S.done.includes('region-'+r.id);
