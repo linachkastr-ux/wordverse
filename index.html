@@ -641,29 +641,17 @@ border-color:#9a7474}
 
 
 /* WORLDVERSE 2000s RPG rebuild */
-.worldmap{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.55/1;min-height:290px;border:3px solid #d5a5a0;border-radius:12px;background:
-radial-gradient(ellipse at 18% 82%,#f3bd9a 0 7%,transparent 7.5%),
-radial-gradient(ellipse at 28% 28%,#7c916f 0 11%,transparent 11.5%),
-radial-gradient(ellipse at 52% 54%,#8c9b71 0 19%,transparent 19.5%),
-radial-gradient(ellipse at 76% 34%,#9a9c7a 0 13%,transparent 13.5%),
-radial-gradient(ellipse at 80% 79%,#8d9c76 0 12%,transparent 12.5%),
-linear-gradient(145deg,#443e67,#6e5878 42%,#353b62);
-box-shadow:inset 0 0 0 5px rgba(32,22,34,.5),0 10px 28px #160c16aa}
-.worldmap:before{content:"";position:absolute;inset:5% 7%;z-index:-1;background:
-radial-gradient(ellipse at 20% 65%,#8e9b73 0 15%,#596b5a 16%,transparent 17%),
-radial-gradient(ellipse at 50% 47%,#a2a27b 0 23%,#66785d 24%,transparent 25%),
-radial-gradient(ellipse at 78% 34%,#9e9d7c 0 14%,#596b5a 15%,transparent 16%),
-radial-gradient(ellipse at 75% 78%,#a6a17b 0 11%,#5f735e 12%,transparent 13%)}
-.worldmap:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.34;pointer-events:none;background-image:radial-gradient(#ffe6b4 1px,transparent 1.5px);background-size:27px 25px}
-.map-paths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
+.worldmap{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.55/1;min-height:290px;border:3px solid #d5a5a0;border-radius:12px;background:linear-gradient(145deg,#4c5870 0%,#65718a 48%,#39475e 100%);box-shadow:inset 0 0 0 5px rgba(32,22,34,.5),0 10px 28px #160c16aa}
+.worldmap:before{content:"";position:absolute;inset:0;display:none}
+.map-paths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:1;z-index:1}
 .map-paths path{fill:none;stroke:#e6c18c;stroke-width:1.5;stroke-dasharray:2 2;stroke-linecap:round}
-.zone{position:absolute;transform:translate(-50%,-50%);width:clamp(74px,18%,128px);min-height:49px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px solid #f0c4a0;border-radius:9px;background:linear-gradient(180deg,#49334d,#2a2238);box-shadow:3px 4px 0 #211729;color:#fff4e8;font-size:19px;z-index:2;transition:transform .15s,filter .15s}
+.zone{position:absolute;z-index:2;transform:translate(-50%,-50%);width:clamp(74px,18%,128px);min-height:49px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px solid #f0c4a0;border-radius:9px;background:linear-gradient(180deg,#49334d,#2a2238);box-shadow:3px 4px 0 #211729;color:#fff4e8;font-size:19px;z-index:2;transition:transform .15s,filter .15s}
 .zone:active{transform:translate(-50%,-50%) scale(.94)}
 .zone small{font-size:8px;line-height:1.1;color:#ffe1ca;text-shadow:1px 1px #352238}
 .zone.current{outline:3px solid #ffe3a3;box-shadow:0 0 0 5px #f4c18b55,3px 4px 0 #211729;z-index:4}
 .zone.done{border-color:#b9d1a2}
 .zone.locked{filter:grayscale(.85);opacity:.7;background:linear-gradient(#383344,#252433)}
-.player-pin{position:absolute;z-index:5;transform:translate(-50%,-120%);font-size:18px;filter:drop-shadow(0 2px 2px #1a101a);pointer-events:none;animation:pinbob 1.2s ease-in-out infinite}
+.player-pin{position:absolute;z-index:4;transform:translate(-50%,-120%);font-size:18px;filter:drop-shadow(0 2px 2px #1a101a);pointer-events:none;animation:pinbob 1.2s ease-in-out infinite}
 @keyframes pinbob{50%{transform:translate(-50%,-145%)}}
 .map-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:9px;color:#f4d8c8;padding:8px 2px}
 .map-help{font-size:11px;color:#f1d8ce;line-height:1.55;margin:7px 2px 12px}
@@ -2703,20 +2691,24 @@ const topics=['Describe a place where you feel completely relaxed.','Talk about 
 let ti=0;
 function newSpeaking(){ti=(ti+1)%topics.length;
 $('speakingprompt').textContent=topics[ti]}
-function renderQuestsOnStart(){renderQuests()}function renderAll(){renderStats();
-renderHome();
-renderWorld();
-renderWord();
-renderParty();
-renderInventory();
-renderQuests();
-renderSkills();
-renderGrammar();
-renderEge();
-renderDrafts();
-renderEge()}
+function renderQuestsOnStart(){renderQuests()}function renderAll(){
+ const jobs=[renderStats,renderHome,renderWorld,renderWord,renderParty,renderInventory,renderQuests,renderSkills,renderGrammar,renderEge,renderDrafts];
+ const errors=[];
+ jobs.forEach(fn=>{try{fn()}catch(err){errors.push(fn.name+': '+err.message);console.error('WORDVERSE render error',fn.name,err)}});
+ if(errors.length) console.warn('Some WORDVERSE panels could not render:',errors);
+}
 renderAll();
 
 </script>
 </body>
 </html>
+/* Hotfix: visible map layers and resilient panel rendering */
+.worldmap:after{z-index:0;background-image:radial-gradient(rgba(255,230,180,.28) 1px,transparent 1.5px);background-size:27px 25px}
+.map-paths .land{fill:#879875;stroke:#e5c29a;stroke-width:1.5}
+.map-paths .land2{fill:#8c9b7a;stroke:#e5c29a;stroke-width:1.1}
+.map-paths .road{stroke:#f3d4a3;stroke-width:1.9;stroke-dasharray:1.5 2}
+.map-paths .river{stroke:#9bcbd0;stroke-width:2.8}
+#partylist{display:grid;gap:10px;margin-top:16px}
+#partylist .companion{display:flex;min-height:112px;visibility:visible;opacity:1}
+#activecompanion{min-height:112px;display:block}
+#activecompanion:empty:after{content:'Choose a companion below to make them your guide.';display:block;color:#e0cbc5;font-size:12px;padding:22px 4px}
